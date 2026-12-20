@@ -1,0 +1,154 @@
+{
+  "name": "Alex Rivera",
+  "eyebrow": "Eportfolio · Class of 2027",
+  "headline": "Hi, I'm Alex. I design useful things for the web.",
+  "highlight": "useful things",
+  "intro": "I'm a third-year Food and Service Management student who builds websites, data stories and small tools that make everyday tasks easier. This portfolio collects my best work and what I learned making it.",
+  "photo": "",
+  "stats": [
+    { "number": "12", "label": "projects completed" },
+    { "number": "3", "label": "years of study" },
+    { "number": "2", "label": "internships" },
+    { "number": "4.0", "label": "GPA in major" }
+  ],
+  "about": {
+    "paragraphs": [
+      "I grew up taking apart old radios and now I take apart interfaces. I like finding the one confusing step in a process and removing it.",
+      "My coursework spans visual design, front-end development and research methods. Outside class I volunteer as a peer tutor and help run the campus design club.",
+      "I'm looking for a summer 2027 internship in product design or front-end development."
+    ],
+    "facts": [
+      { "label": "Studying", "value": "B.A. Information Design" },
+      { "label": "School", "value": "Your University" },
+      { "label": "Based in", "value": "Taipei, Taiwan" },
+      { "label": "Languages", "value": "English, Mandarin, Spanish" },
+      { "label": "Available", "value": "June 2027" }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Campus Bus Tracker",
+      "category": "web",
+      "summary": "A mobile-first site showing live shuttle arrivals, built after I missed one too many buses. Cut average wait-time checking from a minute to five seconds in user tests.",
+      "tags": ["HTML/CSS", "JavaScript", "Figma"],
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Rainfall in Taiwan, 1990–2024",
+      "category": "data",
+      "summary": "An interactive data story about shifting monsoon timing, using public weather records and clear annotations for a general audience.",
+      "tags": ["D3.js", "Data cleaning", "Storytelling"],
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Library Wayfinding Study",
+      "category": "research",
+      "summary": "Interviewed 14 first-year students and observed how they find books. Recommended three signage changes that the library adopted this term.",
+      "tags": ["User interviews", "Affinity mapping", "Report"],
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Study Planner App",
+      "category": "web",
+      "summary": "A small planner that turns a syllabus into a weekly checklist. Works offline and saves nothing outside your own browser.",
+      "tags": ["JavaScript", "Accessibility"],
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Club Budget Dashboard",
+      "category": "data",
+      "summary": "Replaced a shared spreadsheet with a one-page dashboard so the design club treasurer can see spending against budget at a glance.",
+      "tags": ["Spreadsheets", "Charts"],
+      "image": "",
+      "link": ""
+    }
+  ],
+  "skills": [
+    {
+      "group": "Design",
+      "items": [
+        { "name": "Figma", "level": 5 },
+        { "name": "Typography", "level": 4 },
+        { "name": "User research", "level": 4 }
+      ]
+    },
+    {
+      "group": "Development",
+      "items": [
+        { "name": "HTML and CSS", "level": 5 },
+        { "name": "JavaScript", "level": 4 },
+        { "name": "Python", "level": 3 }
+      ]
+    },
+    {
+      "group": "Working with others",
+      "items": [
+        { "name": "Presenting", "level": 4 },
+        { "name": "Project management", "level": 3 },
+        { "name": "Peer tutoring", "level": 5 }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "dates": "Jun – Aug 2026",
+      "title": "UX Design Intern",
+      "org": "Sample Studio, Taipei",
+      "description": "Redesigned the onboarding flow for a scheduling app and ran five usability sessions. The new flow shipped to all users."
+    },
+    {
+      "dates": "Sep 2025 – present",
+      "title": "Peer Tutor, Design Fundamentals",
+      "org": "Your University Learning Center",
+      "description": "Support about 20 first-year students each term with critiques and portfolio reviews."
+    },
+    {
+      "dates": "Jun – Aug 2025",
+      "title": "Web Assistant",
+      "org": "Community Arts Center",
+      "description": "Maintained the events site and rebuilt the calendar page so it works on phones."
+    },
+    {
+      "dates": "2024 – 2027",
+      "title": "B.A. Information Design",
+      "org": "Your University",
+      "description": "Relevant courses: Interaction Design, Data Visualization, Web Development, Research Methods."
+    }
+  ],
+  "awards": [
+    { "year": "2026", "title": "Dean's List, two semesters" },
+    { "year": "2025", "title": "Google UX Design Certificate" }
+  ],
+  "reflections": [
+    {
+      "when": "After Campus Bus Tracker",
+      "title": "Test earlier than feels comfortable",
+      "text": "My first prototype looked polished and confused everyone. Watching five people struggle with it taught me to put rough versions in front of users in week one."
+    },
+    {
+      "when": "After Rainfall in Taiwan",
+      "title": "Say what the data can't tell you",
+      "text": "I first overstated a trend. Adding a note on missing stations made the story weaker on the surface and far more trustworthy."
+    },
+    {
+      "when": "After tutoring",
+      "title": "Explaining is the fastest way to learn",
+      "text": "Helping others with layout grids exposed gaps in my own understanding. I now write short explainers for every new technique I pick up."
+    }
+  ],
+  "contact": {
+    "intro": "Open to internships, collaborations and portfolio feedback.",
+    "email": "alex.rivera@example.com",
+    "links": [
+      { "label": "LinkedIn", "text": "linkedin.com/in/your-name", "url": "https://www.linkedin.com/" },
+      { "label": "GitHub", "text": "github.com/your-name", "url": "https://github.com/" },
+      { "label": "Résumé", "text": "Download PDF", "url": "" }
+    ]
+  },
+  "footer": "© 2026 Alex Rivera. Built as a sample eportfolio.",
+  "sample_notice": "Sample content. Every name, project and date on this page is a placeholder to replace with your own."
+}
