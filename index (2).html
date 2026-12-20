@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Rivera eportfolio</title>
+<meta name="claude:search" content="A personal eportfolio website with a sticky navigation bar and sections for about, projects, skills, experience and education, reflections, and contact. Projects can be filtered by category and the page has a light and dark theme toggle. Sample content for a student or early-career creative technologist, meant to be replaced with the owner's own work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: single scrolling site, left-aligned editorial column, sticky top nav, project grid */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#13222c; --muted:#53656f; --line:#d5dee4;
+  --accent:#0c6a8a; --accent-ink:#ffffff; --mark:#f0b84a;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e171d; --surface:#15222a; --ink:#e8eff3; --muted:#9bb0bb; --line:#26363f; --accent:#5cc0e0; --accent-ink:#0b1519; --mark:#f0b84a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e171d; --surface:#15222a; --ink:#e8eff3; --muted:#9bb0bb; --line:#26363f; --accent:#5cc0e0; --accent-ink:#0b1519; --mark:#f0b84a; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+header.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font:700 1.1rem var(--display);color:var(--ink);text-decoration:none}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav li a{display:block;padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+.nav li a:hover{color:var(--ink);background:var(--surface)}
+.nav li a.on{color:var(--accent-ink);background:var(--accent)}
+#theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 11px;font:600 .85rem var(--body);cursor:pointer}
+@media (max-width:760px){.nav .wrap{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.nav ul{order:3;width:100%}}
+#top{padding:56px 0 40px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.eyebrow{font-weight:600;color:var(--accent);margin:0 0 12px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem);letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(transparent 62%,var(--mark) 62% 92%,transparent 92%)}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:52ch;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn.alt{color:var(--accent)}
+.portrait{aspect-ratio:4/5;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.portrait svg{width:100%;height:100%}
+.portrait small{position:absolute;bottom:10px;left:12px;right:12px;text-align:center;color:var(--muted);font-size:.8rem}
+.stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.stats div{min-width:110px}
+.stats b{display:block;font:700 2rem var(--display);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:.92rem}
+.note{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;color:var(--muted);margin-bottom:28px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.portrait{max-width:280px;aspect-ratio:1}}
+section.s{padding:56px 0;border-top:1px solid var(--line)}
+.s h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:8px}
+.s .sub{color:var(--muted);margin:0 0 32px;max-width:60ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two p{margin:0 0 16px;max-width:62ch}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:16px}
+.facts li span:first-child{color:var(--muted)}
+.facts li span:last-child{font-weight:600;text-align:right}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 16px;font:600 .92rem var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.card[hidden]{display:none}
+.thumb{height:150px;display:grid;place-items:center}
+.thumb svg{width:100%;height:100%}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.25rem}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.tags span{font-size:.78rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:3px 9px;border-radius:6px}
+.card a.more{font-weight:600;text-decoration:none;margin-top:6px}
+.card a.more:hover{text-decoration:underline}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.skillbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.skillbox h3{font-size:1.15rem;margin-bottom:14px}
+.bar{margin-bottom:12px}
+.bar div.l{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:4px}
+.bar div.l span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.bar .t{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.tl{list-style:none;margin:0;padding:0 0 0 24px;border-left:3px solid var(--line);display:grid;gap:28px;max-width:760px}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl time{font-weight:600;color:var(--accent);font-size:.92rem}
+.tl h3{font-size:1.2rem;margin:2px 0 2px}
+.tl .org{color:var(--muted);margin:0 0 6px}
+.tl p{margin:0}
+.sub2{font-family:var(--display);font-size:1.3rem;margin:44px 0 20px}
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.refl article{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--mark);border-radius:12px;padding:20px 22px}
+.refl h3{font-size:1.15rem;margin-bottom:8px}
+.refl p{margin:0;color:var(--muted)}
+.refl .when{font-size:.85rem;font-weight:600;color:var(--accent);display:block;margin-bottom:6px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.links li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.links span:first-child{color:var(--muted)}
+form.f{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+form.f label{display:grid;gap:5px;font-weight:600;font-size:.95rem}
+form.f input,form.f textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+form.f textarea{min-height:110px;resize:vertical}
+form.f button{justify-self:start;cursor:pointer;font:600 1rem var(--body)}
+#out{margin:0;color:var(--muted);font-size:.92rem;min-height:1.4em}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+.thumb img,.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+#err{display:none;background:var(--surface);border:1px solid var(--mark);border-radius:10px;padding:14px 16px;margin:20px 0}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" id="brand"></a>
+    <ul id="links"></ul>
+    <button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+</header>
+<main>
+<section id="top">
+  <div class="wrap">
+    <p id="err" role="alert">The page could not load content.json. If you opened this file by double-clicking it, publish it on GitHub Pages or run a local web server instead, because browsers block loading content from local files.</p>
+    <p class="note" id="notice" hidden></p>
+    <div class="hero">
+      <div>
+        <p class="eyebrow" id="eyebrow"></p>
+        <h1 id="headline"></h1>
+        <p class="lead" id="intro"></p>
+        <div class="btns">
+          <a class="btn main" href="#work">See my projects</a>
+          <a class="btn alt" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="portrait" id="portrait" role="img" aria-label="Profile photo"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<section class="s" id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="two">
+      <div id="paras"></div>
+      <ul class="facts" id="facts"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="work">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Selected work. Filter by type.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="s" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Bars show a rating out of five.</p>
+    <div class="skills" id="skillgrid"></div>
+  </div>
+</section>
+
+<section class="s" id="path">
+  <div class="wrap">
+    <h2>Experience and education</h2>
+    <p class="sub">Most recent first.</p>
+    <ol class="tl" id="exp"></ol>
+    <div id="awardsWrap">
+      <h3 class="sub2">Awards and certificates</h3>
+      <ol class="tl" id="awards"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="reflect">
+  <div class="wrap">
+    <h2>Reflections</h2>
+    <p class="sub">What I learned, what went wrong, and what I'd change.</p>
+    <div class="refl" id="refl"></div>
+  </div>
+</section>
+
+<section class="s" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub" id="cintro"></p>
+    <div class="contact">
+      <ul class="links" id="clinks"></ul>
+      <form class="f" id="cform" novalidate>
+        <label for="cn">Your name<input id="cn" type="text" autocomplete="name"></label>
+        <label for="ce">Your email<input id="ce" type="email" autocomplete="email"></label>
+        <label for="cm">Message<textarea id="cm"></textarea></label>
+        <button class="btn main" type="submit">Copy message</button>
+        <p id="out" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i])p.appendChild(arguments[i]);return p}
+  function link(href,text){var a=el('a',null,text);a.href=href;return a}
+  function safeUrl(u){return /^(https?:\/\/|mailto:|\.{0,2}\/|#)/i.test(u||'')?u:''}
+  function img(src,alt){var i=document.createElement('img');i.src=src;i.alt=alt||'';i.loading='lazy';return i}
+  var SVGNS='http://www.w3.org/2000/svg';
+  var COLORS=['#0c6a8a','#f0b84a','#2f4a58','#5cc0e0','#d5dee4'];
+
+  // Theme toggle
+  var root=document.documentElement,btn=$('theme');
+  function dark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+  function label(){btn.textContent=dark()?'Light mode':'Dark mode'}
+  btn.addEventListener('click',function(){root.dataset.theme=dark()?'light':'dark';label()});
+  label();
+
+  function art(i){
+    var s=document.createElementNS(SVGNS,'svg');s.setAttribute('viewBox','0 0 300 150');s.setAttribute('aria-hidden','true');
+    var v=i%3;
+    var g='';
+    if(v===0)g='<rect x="60" y="30" width="180" height="90" rx="10" fill="#fff" opacity=".92"/><rect x="76" y="48" width="70" height="10" rx="3" fill="#13222c" opacity=".8"/><rect x="76" y="68" width="120" height="6" rx="3" fill="#13222c" opacity=".35"/><rect x="76" y="82" width="100" height="6" rx="3" fill="#13222c" opacity=".35"/><circle cx="208" cy="96" r="12" fill="#13222c" opacity=".75"/>';
+    if(v===1)g='<g fill="#13222c" opacity=".8"><rect x="64" y="86" width="28" height="44"/><rect x="104" y="58" width="28" height="72"/><rect x="144" y="74" width="28" height="56"/><rect x="184" y="34" width="28" height="96"/></g><path d="M50 130h200" stroke="#13222c" stroke-width="3" opacity=".8"/>';
+    if(v===2)g='<g fill="#fff" opacity=".9"><circle cx="96" cy="76" r="22"/><circle cx="154" cy="56" r="16"/><circle cx="208" cy="88" r="26"/></g><path d="M118 70l24-10M168 62l22 18" stroke="#13222c" stroke-width="3" opacity=".7"/>';
+    s.innerHTML=g;return s;
+  }
+
+  function render(c){
+    document.title=(c.name||'Portfolio')+' eportfolio';
+    $('brand').textContent=c.name||'Portfolio';
+    $('eyebrow').textContent=c.eyebrow||'';$('eyebrow').hidden=!c.eyebrow;
+    var h=$('headline'),t=c.headline||'',hl=c.highlight||'',k=hl?t.indexOf(hl):-1;
+    if(k>=0){add(h,document.createTextNode(t.slice(0,k)),el('span',null,hl),document.createTextNode(t.slice(k+hl.length)))}else h.textContent=t;
+    $('intro').textContent=c.intro||'';
+    if(c.sample_notice){$('notice').textContent=c.sample_notice;$('notice').hidden=false}
+    var p=$('portrait');p.textContent='';
+    if(c.photo){p.appendChild(img(c.photo,'Photo of '+(c.name||'the owner')))}
+    else{p.innerHTML='<svg viewBox="0 0 200 250" aria-hidden="true"><rect width="200" height="250" fill="var(--surface)"/><circle cx="100" cy="96" r="38" fill="var(--accent)" opacity=".85"/><path d="M28 250c0-52 32-82 72-82s72 30 72 82z" fill="var(--accent)" opacity=".55"/><circle cx="160" cy="36" r="14" fill="var(--mark)"/></svg>'}
+    var st=$('stats');(c.stats||[]).forEach(function(x){var d=el('div');add(d,el('b',null,x.number),el('span',null,x.label));st.appendChild(d)});
+    st.hidden=!(c.stats&&c.stats.length);
+
+    var a=c.about||{};
+    (a.paragraphs||[]).forEach(function(x){$('paras').appendChild(el('p',null,x))});
+    (a.facts||[]).forEach(function(f){var li=el('li');add(li,el('span',null,f.label),el('span',null,f.value));$('facts').appendChild(li)});
+
+    var projects=c.projects||[],cats=[];
+    projects.forEach(function(pr,i){
+      var cat=(pr.category||'other').toLowerCase().trim();if(cats.indexOf(cat)<0)cats.push(cat);
+      var card=el('article','card');card.dataset.c=cat;
+      var th=el('div','thumb');
+      if(pr.image)th.appendChild(img(pr.image,''));else{th.style.background=COLORS[i%COLORS.length];th.appendChild(art(i))}
+      var body=el('div','body');add(body,el('h3',null,pr.title),el('p',null,pr.summary));
+      var tg=el('div','tags');(pr.tags||[]).forEach(function(x){tg.appendChild(el('span',null,x))});body.appendChild(tg);
+      var u=safeUrl(pr.link);if(u){var m=link(u,'View project →');m.className='more';body.appendChild(m)}
+      add(card,th,body);$('grid').appendChild(card);
+    });
+    var fl=$('filters');
+    ['all'].concat(cats).forEach(function(cat,i){
+      var b=el('button','chip',cat==='all'?'All':cat.charAt(0).toUpperCase()+cat.slice(1));
+      b.type='button';b.setAttribute('aria-pressed',i===0);b.dataset.f=cat;fl.appendChild(b);
+      b.addEventListener('click',function(){
+        fl.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+        document.querySelectorAll('#grid .card').forEach(function(k){k.hidden=cat!=='all'&&k.dataset.c!==cat});
+      });
+    });
+    fl.hidden=cats.length<2;
+
+    (c.skills||[]).forEach(function(g){
+      var box=el('div','skillbox');box.appendChild(el('h3',null,g.group));
+      (g.items||[]).forEach(function(it){
+        var lv=Math.max(0,Math.min(5,Number(it.level)||0));
+        var bar=el('div','bar'),l=el('div','l');add(l,el('span',null,it.name),el('span',null,lv+' / 5'));
+        var tr=el('div','t'),i=el('i');i.style.width=(lv*20)+'%';tr.appendChild(i);add(bar,l,tr);box.appendChild(bar);
+      });
+      $('skillgrid').appendChild(box);
+    });
+
+    function tl(list,target,mk){(list||[]).forEach(function(x){target.appendChild(mk(x))})}
+    tl(c.experience,$('exp'),function(x){var li=el('li');add(li,el('time',null,x.dates),el('h3',null,x.title),x.org?el('p','org',x.org):null,x.description?el('p',null,x.description):null);return li});
+    tl(c.awards,$('awards'),function(x){var li=el('li');add(li,el('time',null,x.year),el('h3',null,x.title));return li});
+    $('awardsWrap').hidden=!(c.awards&&c.awards.length);
+
+    (c.reflections||[]).forEach(function(r){var ar=el('article');add(ar,el('span','when',r.when),el('h3',null,r.title),el('p',null,r.text));$('refl').appendChild(ar)});
+
+    var ct=c.contact||{};$('cintro').textContent=ct.intro||'';
+    if(ct.email){var li=el('li');add(li,el('span',null,'Email'),el('span',null,ct.email));$('clinks').appendChild(li)}
+    (ct.links||[]).forEach(function(x){
+      var li=el('li'),u=safeUrl(x.url);
+      add(li,el('span',null,x.label),u?link(u,x.text||x.url):el('span',null,x.text||''));$('clinks').appendChild(li);
+    });
+    $('foot').textContent=c.footer||'';
+
+    // Navigation: only sections that have content
+    var map=[['about','About',(a.paragraphs||[]).length||(a.facts||[]).length],['work','Projects',projects.length],['skills','Skills',(c.skills||[]).length],['path','Experience',(c.experience||[]).length],['reflect','Reflections',(c.reflections||[]).length],['contact','Contact',1]];
+    var ul=$('links');
+    map.forEach(function(m){
+      var sec=$(m[0]);if(!m[2]){sec.hidden=true;return}
+      var li=el('li');li.appendChild(link('#'+m[0],m[1]));ul.appendChild(li);
+    });
+    var links=[].slice.call(ul.querySelectorAll('a'));
+    var secs=links.map(function(x){return document.querySelector(x.getAttribute('href'))});
+    function spy(){var y=window.scrollY+120,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(x,i){x.classList.toggle('on',i===cur)})}
+    addEventListener('scroll',spy,{passive:true});spy();
+  }
+
+  // Contact form: nowhere to send, so copy the message
+  $('cform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var t='From: '+$('cn').value+' <'+$('ce').value+'>\n\n'+$('cm').value,o=$('out');
+    try{navigator.clipboard.writeText(t).then(function(){o.textContent='Message copied. Paste it into an email to send.'},function(){o.textContent='Copy was blocked. Select the text and copy it yourself.'})}
+    catch(x){o.textContent='Copy was blocked. Select the text and copy it yourself.'}
+  });
+
+  fetch('content.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){$('err').style.display='block'});
+})();
+</script>
+</body>
+</html>
